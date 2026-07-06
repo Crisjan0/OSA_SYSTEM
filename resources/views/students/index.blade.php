@@ -1,61 +1,71 @@
 <x-app-layout>
-    <x-slot name="header">
-        <div class="flex justify-between items-center">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
-                {{ __('Student List') }}
-            </h2>
-            <a href="{{ route('students.create') }}" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-md text-sm transition shadow">
-                + Add Student
+    <x-slot name="page-title">Student Management</x-slot>
+    <div class="space-y-6">
+        <div class="flex items-center justify-between">
+            <p class="text-sm text-slate-500">Manage student profiles and records.</p>
+            <a href="{{ route('students.create') }}" class="inline-flex items-center gap-2 bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-4 rounded-lg shadow-sm transition-colors text-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                Add Student
             </a>
         </div>
-    </x-slot>
 
-    <div class="py-6">
-        @if(session('success'))
-            <div class="mb-4 p-4 bg-green-100 border border-green-400 text-green-700 rounded shadow-sm">
-                {{ session('success') }}
-            </div>
-        @endif
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-4">
+            <form method="GET" action="{{ route('students.index') }}" class="flex items-center gap-3">
+                <div class="relative flex-1 max-w-md">
+                    <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z"/></svg>
+                    <input type="text" name="search" value="{{ $search ?? '' }}" placeholder="Search by name, student no., program, section, adviser..." class="w-full rounded-lg border-slate-300 pl-9 pr-4 py-2 text-sm shadow-sm focus:border-primary-500 focus:ring-primary-500">
+                </div>
+                <button type="submit" class="bg-primary-600 hover:bg-primary-700 text-white font-medium py-2 px-5 rounded-lg shadow-sm transition-colors text-sm">Search</button>
+                @if(!empty($search))
+                    <a href="{{ route('students.index') }}" class="text-slate-600 hover:text-slate-900 text-sm font-medium">Clear</a>
+                @endif
+            </form>
+        </div>
 
-        <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
-            <div class="p-6 text-gray-900">
-                <table class="min-w-full divide-y divide-gray-200">
-                    <thead class="bg-gray-50">
+        <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-sm">
+                    <thead class="bg-slate-50 border-b border-slate-200">
                         <tr>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Student Name</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Course</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Year Level</th>
-                            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Offense</th>
-                            <th class="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Student No.</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Name</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Program</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Year Level</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Section</th>
+                            <th class="px-6 py-3 text-left text-xs font-semibold text-slate-500 uppercase tracking-wider">Adviser</th>
+                            <th class="px-6 py-3 text-right text-xs font-semibold text-slate-500 uppercase tracking-wider">Actions</th>
                         </tr>
                     </thead>
-                    <tbody class="bg-white divide-y divide-gray-200">
+                    <tbody class="divide-y divide-slate-200">
                         @forelse($students as $student)
-                            <tr>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{ $student->last_name }}, {{ $student->first_name }} {{ $student->middle_name }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{ $student->course }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{ $student->year_level }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-600">{{ $student->offense_type }}</td>
-                                <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium flex justify-end space-x-2">
-                                    <a href="{{ route('students.edit', $student->id) }}" class="text-indigo-600 hover:text-indigo-900">Edit</a>
-                                    <form action="{{ route('students.destroy', $student->id) }}" method="POST" onsubmit="return confirm('Are you sure you want to delete this student?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="text-red-600 hover:text-red-900">Delete</button>
-                                    </form>
+                            <tr class="hover:bg-slate-50 transition-colors">
+                                <td class="px-6 py-4 font-mono text-xs text-slate-600">{{ $student->student_no }}</td>
+                                <td class="px-6 py-4 font-medium text-slate-900">{{ $student->last_name }}, {{ $student->first_name }} {{ $student->middle_name }}</td>
+                                <td class="px-6 py-4 text-slate-600">{{ $student->program }}</td>
+                                <td class="px-6 py-4 text-slate-600">{{ $student->year_level }}</td>
+                                <td class="px-6 py-4 text-slate-600">{{ $student->section }}</td>
+                                <td class="px-6 py-4 text-slate-600">{{ $student->adviser }}</td>
+                                <td class="px-6 py-4 text-right">
+                                    <div class="flex items-center justify-end gap-3">
+                                        <a href="{{ route('students.violations', $student->id) }}" class="text-primary-600 hover:text-primary-800 font-medium text-xs">Violations</a>
+                                        <a href="{{ route('students.edit', $student->id) }}" class="text-indigo-600 hover:text-indigo-800 font-medium text-xs">Edit</a>
+                                        <form action="{{ route('students.destroy', $student->id) }}" method="POST" onsubmit="return confirm('Delete this student?');" class="inline">
+                                            @csrf
+                                            @method('DELETE')
+                                            <button type="submit" class="text-red-600 hover:text-red-800 font-medium text-xs">Delete</button>
+                                        </form>
+                                    </div>
                                 </td>
                             </tr>
                         @empty
-                            <tr>
-                                <td colspan="5" class="px-6 py-4 text-center text-sm text-gray-500">No students found.</td>
-                            </tr>
+                            <tr><td colspan="7" class="px-6 py-12 text-center text-slate-500 text-sm">No students found.</td></tr>
                         @endforelse
                     </tbody>
                 </table>
-                <div class="mt-4">
-                    {{ $students->links() }}
-                </div>
             </div>
+            @if($students->hasPages())
+                <div class="px-6 py-4 border-t border-slate-200 bg-slate-50">{{ $students->links() }}</div>
+            @endif
         </div>
     </div>
 </x-app-layout>

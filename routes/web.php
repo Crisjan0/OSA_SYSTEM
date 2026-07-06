@@ -1,26 +1,31 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\OffenseMatrixController;
+use App\Http\Controllers\SanctionMonitoringController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StudentController;
+use App\Http\Controllers\ViolationRecordController;
 use Illuminate\Support\Facades\Route;
 
-use App\Http\Controllers\StudentController;
-
 Route::middleware(['auth', 'verified'])->group(function () {
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    // Add this resource route for Student CRUD
     Route::resource('students', StudentController::class);
+    Route::get('students/{student}/violations', [StudentController::class, 'violations'])->name('students.violations');
+
+    Route::resource('violations', ViolationRecordController::class);
+    Route::get('reports/monthly', [DashboardController::class, 'monthlyReport'])->name('reports.monthly');
+    Route::get('reports/student/{student}', [DashboardController::class, 'studentReport'])->name('reports.student');
+
+    Route::resource('offense-matrices', OffenseMatrixController::class);
+    Route::resource('sanction-monitorings', SanctionMonitoringController::class)->only(['index']);
+    Route::post('sanction-monitorings/{sanctionMonitoring}/complete', [SanctionMonitoringController::class, 'complete'])->name('sanction-monitorings.complete');
 });
 
 Route::get('/', function () {
     return view('welcome');
 });
-
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

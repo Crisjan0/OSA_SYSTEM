@@ -4,42 +4,57 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-
         <title>{{ config('app.name', 'Laravel') }}</title>
 
-        <!-- Fonts -->
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=figtree:400,500,600&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=inter:400,500,600;700&display=swap" rel="stylesheet" />
 
-        <!-- Scripts -->
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans antialiased">
-    <div class="min-h-screen bg-gray-100 flex">
-        
-        <!-- Include our new Sidebar -->
+    <body class="font-sans antialiased bg-slate-50 text-slate-800">
+    <div class="flex min-h-screen">
         @include('layouts.sidebar')
 
-        <!-- Main Content Wrapper -->
-        <div class="flex-1 flex flex-col">
-            
-            <!-- Top Navigation (Breeze default) -->
-            @include('layouts.navigation')
-
-            <!-- Page Heading (if any) -->
-            @isset($header)
-                <header class="bg-white shadow">
-                    <div class="max-w-7xl mx-auto py-6 px-4 sm:px-6 lg:px-8">
-                        {{ $header }}
+        <div class="flex-1 flex flex-col min-w-0">
+            <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+                <div class="flex items-center justify-between px-6 py-4">
+                    <div>
+                        <h1 class="text-lg font-semibold text-slate-900">
+                            {{ $pageTitle ?? 'Dashboard' }}
+                        </h1>
+                        <p class="text-sm text-slate-500" id="page-subtitle"></p>
                     </div>
-                </header>
-            @endisset
 
-            <!-- Page Content -->
-            <main class="p-6">
+                    <div class="flex items-center gap-4">
+                        <div class="hidden md:flex items-center gap-2 text-sm text-slate-600">
+                            <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+                            <span>{{ Auth::user()->name ?? 'Admin' }}</span>
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <main class="flex-1 p-6">
+                @if(session('success'))
+                    <div class="mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-800 rounded-xl flex items-start gap-3">
+                        <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span class="text-sm font-medium">{{ session('success') }}</span>
+                    </div>
+                @endif
+
+                @if(session('error'))
+                    <div class="mb-6 p-4 bg-red-50 border border-red-200 text-red-800 rounded-xl flex items-start gap-3">
+                        <svg class="w-5 h-5 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <span class="text-sm font-medium">{{ session('error') }}</span>
+                    </div>
+                @endif
+
                 {{ $slot }}
             </main>
-            
+
+            <footer class="px-6 py-4 border-t border-slate-200 bg-white">
+                <p class="text-xs text-slate-500 text-center">Student Violation Monitoring System &copy; {{ date('Y') }}</p>
+            </footer>
         </div>
     </div>
 </body>
