@@ -8,7 +8,9 @@
                     <p class="text-sm text-slate-500 mt-0.5">Case No.: <span class="font-mono text-slate-700">{{ $violationRecord->case_no }}</span></p>
                 </div>
                 <div class="flex gap-3">
-                    <a href="{{ route('violations.edit', $violationRecord->id) }}" class="inline-flex items-center gap-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium text-sm py-2 px-4 rounded-lg shadow-sm transition-colors">Edit</a>
+                    @if(isset($violationRecord) && $violationRecord->id)
+                        <a href="{{ route('violations.edit', $violationRecord->id) }}" class="inline-flex items-center gap-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium text-sm py-2 px-4 rounded-lg shadow-sm transition-colors">Edit</a>
+                    @endif
                     <a href="{{ route('violations.index') }}" class="inline-flex items-center gap-1.5 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-medium text-sm py-2 px-4 rounded-lg shadow-sm transition-colors">Back</a>
                 </div>
             </div>
@@ -17,19 +19,19 @@
                     <div class="space-y-4">
                         <div>
                             <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Student</p>
-                            <p class="mt-1 text-sm text-slate-900">{{ $violationRecord->student->student_no }} - {{ $violationRecord->student->last_name }}, {{ $violationRecord->student->first_name }}</p>
+                            <p class="mt-1 text-sm text-slate-900">{{ optional($violationRecord->student)->student_no ?? 'N/A' }} - {{ optional($violationRecord->student)->last_name ?? 'N/A' }}, {{ optional($violationRecord->student)->first_name ?? 'N/A' }}</p>
                         </div>
                         <div>
                             <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Program / Section</p>
-                            <p class="mt-1 text-sm text-slate-900">{{ $violationRecord->student->program }} - Section {{ $violationRecord->student->section }}</p>
+                            <p class="mt-1 text-sm text-slate-900">{{ optional($violationRecord->student)->program ?? 'N/A' }} - Section {{ optional($violationRecord->student)->section ?? 'N/A' }}</p>
                         </div>
                         <div>
                             <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Date Reported</p>
-                            <p class="mt-1 text-sm text-slate-900">{{ $violationRecord->date_reported->format('F d, Y') }}</p>
+                            <p class="mt-1 text-sm text-slate-900">{{ optional($violationRecord->date_reported)->format('F d, Y') ?? 'N/A' }}</p>
                         </div>
                         <div>
                             <p class="text-xs font-medium text-slate-500 uppercase tracking-wider">Date of Incident</p>
-                            <p class="mt-1 text-sm text-slate-900">{{ $violationRecord->date_of_incident->format('F d, Y') }}</p>
+                            <p class="mt-1 text-sm text-slate-900">{{ optional($violationRecord->date_of_incident)->format('F d, Y') ?? 'N/A' }}</p>
                         </div>
                     </div>
                     <div class="space-y-4">
@@ -74,7 +76,7 @@
                         <div class="mt-1 text-sm text-slate-900 space-y-1">
                             <p>Evidence Attached: <span class="font-medium">{{ $violationRecord->evidence_attached ? 'Yes' : 'No' }}</span></p>
                             <p>Witness: <span class="font-medium">{{ $violationRecord->witness ?? 'N/A' }}</span></p>
-                            <p>Hearing Schedule: <span class="font-medium">{{ $violationRecord->hearing_schedule ? $violationRecord->hearing_schedule->format('F d, Y') : 'N/A' }}</span></p>
+                            <p>Hearing Schedule: <span class="font-medium">{{ optional($violationRecord->hearing_schedule)->format('F d, Y') ?? 'N/A' }}</span></p>
                             <p>Status: <span class="font-medium">{{ $violationRecord->status }}</span></p>
                         </div>
                     </div>

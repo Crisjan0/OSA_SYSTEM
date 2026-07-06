@@ -42,8 +42,8 @@
                         @forelse($records as $record)
                             <tr class="hover:bg-slate-50 transition-colors">
                                 <td class="px-6 py-4 font-mono text-xs text-slate-600">{{ $record->case_no }}</td>
-                                <td class="px-6 py-4 font-medium text-slate-900">{{ $record->student->last_name }}, {{ $record->student->first_name }}</td>
-                                <td class="px-6 py-4 text-slate-600">{{ $record->date_reported->format('Y-m-d') }}</td>
+                                <td class="px-6 py-4 font-medium text-slate-900">{{ optional($record->student)->last_name ?? 'N/A' }}, {{ optional($record->student)->first_name ?? 'N/A' }}</td>
+                                <td class="px-6 py-4 text-slate-600">{{ optional($record->date_reported)->format('Y-m-d') ?? 'N/A' }}</td>
                                 <td class="px-6 py-4 text-slate-600">{{ $record->violation_category }}</td>
                                 <td class="px-6 py-4 text-slate-600">{{ $record->violation_type }}</td>
                                 <td class="px-6 py-4">
