@@ -1,4 +1,4 @@
-<aside class="w-64 bg-slate-900 text-slate-300 min-h-screen flex flex-col shrink-0">
+<aside class="w-64 bg-slate-900 text-slate-300 h-screen flex flex-col shrink-0 overflow-hidden">
     <div class="flex items-center justify-center h-16 border-b border-slate-700">
         <div class="flex items-center gap-2">
             <div class="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center text-white font-bold text-sm">OSA</div>

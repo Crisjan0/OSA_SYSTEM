@@ -12,11 +12,11 @@
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
     <body class="font-sans antialiased bg-slate-50 text-slate-800">
-    <div class="flex min-h-screen">
+    <div class="flex h-screen overflow-hidden">
         @include('layouts.sidebar')
 
-        <div class="flex-1 flex flex-col min-w-0">
-            <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+        <div class="flex-1 flex flex-col min-w-0 overflow-y-auto">
+            <header class="bg-white border-b border-slate-200 z-10">
                 <div class="flex items-center justify-between px-6 py-4">
                     <div>
                         <h1 class="text-lg font-semibold text-slate-900">
