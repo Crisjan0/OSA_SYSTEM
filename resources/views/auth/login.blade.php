@@ -45,11 +45,11 @@
                             <span class="ms-2 text-sm text-gray-600">Remember me</span>
                         </label>
 
-                        @if (Route::has('password.request'))
+                        {{-- @if (Route::has('password.request'))
                             <a class="text-sm text-indigo-600 hover:text-indigo-500" href="{{ route('password.request') }}">
                                 Forgot password?
                             </a>
-                        @endif
+                        @endif --}}
                     </div>
 
                     <button type="submit"
