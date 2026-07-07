@@ -19,10 +19,21 @@
             <header class="bg-white border-b border-slate-200 z-10">
                 <div class="flex items-center justify-between px-6 py-4">
                     <div>
+                        @php
+                            $pageTitle = match(true) {
+                                request()->routeIs('dashboard') => 'Dashboard',
+                                request()->routeIs('students.*') => 'Students',
+                                request()->routeIs('violations.*') => 'Violation Records',
+                                request()->routeIs('sanction-monitorings.*') => 'Sanction Monitoring',
+                                request()->routeIs('offense-matrices.*') => 'Offense Matrix',
+                                request()->routeIs('reports.*') => 'Reports',
+                                request()->routeIs('profile.*') => 'Profile',
+                                default => 'Dashboard',
+                            };
+                        @endphp
                         <h1 class="text-lg font-semibold text-slate-900">
-                            {{ $pageTitle ?? 'Dashboard' }}
+                            {{ $pageTitle }}
                         </h1>
-                        <p class="text-sm text-slate-500" id="page-subtitle"></p>
                     </div>
 
                     <div class="flex items-center gap-4">
