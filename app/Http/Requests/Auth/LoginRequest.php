@@ -6,7 +6,7 @@ use Illuminate\Auth\Events\Lockout;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 
@@ -43,14 +43,20 @@ class LoginRequest extends FormRequest
         $this->ensureIsNotRateLimited();
 
         if (! Auth::attempt($this->only('email', 'password'), $this->boolean('remember'))) {
-            RateLimiter::hit($this->throttleKey());
+            $this->incrementAttempts();
+
+            $attemptsKey = 'login_attempts:'.$this->throttleKey();
+            $attempts = Cache::get($attemptsKey, 1);
+            $remaining = 3 - $attempts;
 
             throw ValidationException::withMessages([
-                'email' => trans('auth.failed'),
+                'email' => $remaining > 0
+                    ? "Invalid credentials. You have only {$remaining} attempt".($remaining !== 1 ? 's' : '').' remaining before lockout.'
+                    : trans('auth.failed'),
             ]);
         }
 
-        RateLimiter::clear($this->throttleKey());
+        $this->clearRateLimit();
     }
 
     /**
@@ -60,20 +66,65 @@ class LoginRequest extends FormRequest
      */
     public function ensureIsNotRateLimited(): void
     {
-        if (! RateLimiter::tooManyAttempts($this->throttleKey(), 5)) {
-            return;
+        $lockoutKey = 'login_lockout:'.$this->throttleKey();
+        $lockoutCycleKey = 'login_lockout_cycle:'.$this->throttleKey();
+
+        if (Cache::has($lockoutKey)) {
+            event(new Lockout($this));
+
+            $seconds = Cache::get($lockoutKey);
+            $cycle = Cache::get($lockoutCycleKey, 1);
+
+            $nextLockout = ($cycle + 1) * 5;
+
+            throw ValidationException::withMessages([
+                'email' => "Too many failed attempts. Please try again in {$seconds} seconds. (Lockout #{$cycle} - next lockout will be {$nextLockout} minutes)",
+            ]);
         }
 
-        event(new Lockout($this));
+        $attemptsKey = 'login_attempts:'.$this->throttleKey();
+        $attempts = Cache::get($attemptsKey, 0);
 
-        $seconds = RateLimiter::availableIn($this->throttleKey());
+        if ($attempts >= 3) {
+            $cycle = Cache::get($lockoutCycleKey, 0) + 1;
+            $lockoutMinutes = $cycle * 5;
+            $lockoutSeconds = $lockoutMinutes * 60;
 
-        throw ValidationException::withMessages([
-            'email' => trans('auth.throttle', [
-                'seconds' => $seconds,
-                'minutes' => ceil($seconds / 60),
-            ]),
-        ]);
+            Cache::put($lockoutKey, $lockoutSeconds, now()->addSeconds($lockoutSeconds));
+            Cache::put($lockoutCycleKey, $cycle);
+            Cache::forget($attemptsKey);
+
+            event(new Lockout($this));
+
+            $nextLockout = ($cycle + 1) * 5;
+
+            throw ValidationException::withMessages([
+                'email' => "Too many failed attempts. Please try again in {$lockoutMinutes} minutes. (Lockout #{$cycle} - next lockout will be {$nextLockout} minutes)",
+            ]);
+        }
+    }
+
+    /**
+     * Increment the failed login attempts.
+     */
+    protected function incrementAttempts(): void
+    {
+        $attemptsKey = 'login_attempts:'.$this->throttleKey();
+
+        $attempts = Cache::get($attemptsKey, 0);
+        Cache::put($attemptsKey, $attempts + 1, now()->addMinutes(5));
+    }
+
+    /**
+     * Clear all rate limiting data on successful login.
+     */
+    protected function clearRateLimit(): void
+    {
+        $throttleKey = $this->throttleKey();
+
+        Cache::forget('login_attempts:'.$throttleKey);
+        Cache::forget('login_lockout:'.$throttleKey);
+        Cache::forget('login_lockout_cycle:'.$throttleKey);
     }
 
     /**

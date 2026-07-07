@@ -2,8 +2,8 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OffenseMatrixController;
-use App\Http\Controllers\SanctionMonitoringController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\SanctionMonitoringController;
 use App\Http\Controllers\StudentController;
 use App\Http\Controllers\ViolationRecordController;
 use Illuminate\Support\Facades\Route;
@@ -24,7 +24,8 @@ Route::middleware(['auth', 'verified'])->group(function () {
 });
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('login');
+
 });
 
 Route::middleware('auth')->group(function () {
