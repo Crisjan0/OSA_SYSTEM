@@ -14,8 +14,9 @@ class AdminController extends Controller
     public function index(): View
     {
         $users = User::latest()->get();
+        $pendingUsers = User::where('is_approved', false)->latest()->get();
 
-        return view('admin.users', compact('users'));
+        return view('admin.users', compact('users', 'pendingUsers'));
     }
 
     /**

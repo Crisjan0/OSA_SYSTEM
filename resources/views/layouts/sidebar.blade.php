@@ -48,16 +48,6 @@
 
         <p class="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2 mt-4">Configuration</p>
 
-        @if(Auth::user()->role === 'admin')
-            <a href="{{ route('admin.users') }}" @class([
-                'flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors',
-                'bg-primary-600 text-white' => request()->routeIs('admin.*'),
-                'text-slate-400 hover:bg-slate-800 hover:text-white' => !request()->routeIs('admin.*'),
-            ])>
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 114.5 4.29c0 1.5-.5 3.5-2 5.71V19a1 1 0 01-1 1H9a1 1 0 01-1-1v-4.65C6 12 5.5 10 5.5 8.54a4 4 0 011.5-3.354zM8.5 14.5h7M8.5 12.5h7M8.5 10.5h7"/></svg>
-                <span class="text-sm font-medium">User Management</span>
-            </a>
-        @endif
 
         <a href="{{ route('offense-matrices.index') }}" @class([
             'flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors',
@@ -76,6 +66,25 @@
             <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
             <span class="text-sm font-medium">Reports</span>
         </a>
+
+        @if(Auth::user()->role === 'admin')
+        <p class="px-3 text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2 mt-4">Management User Account</p>
+            <a href="{{ route('admin.users') }}" @class([
+                'flex items-center justify-between px-3 py-2.5 rounded-lg transition-colors',
+                'bg-primary-600 text-white' => request()->routeIs('admin.*'),
+                'text-slate-400 hover:bg-slate-800 hover:text-white' => !request()->routeIs('admin.*'),
+            ])>
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 114.5 4.29c0 1.5-.5 3.5-2 5.71V19a1 1 0 01-1 1H9a1 1 0 01-1-1v-4.65C6 12 5.5 10 5.5 8.54a4 4 0 011.5-3.354zM8.5 14.5h7M8.5 12.5h7M8.5 10.5h7"/></svg>
+                    <span class="text-sm font-medium">User Management</span>
+                </div>
+                @if($pendingCount > 0)
+                    <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-semibold rounded-full {{ request()->routeIs('admin.*') ? 'bg-white text-primary-600' : 'bg-amber-500 text-white' }}">
+                        {{ $pendingCount }}
+                    </span>
+                @endif
+            </a>
+        @endif
     </nav>
 
     <div class="p-3 border-t border-slate-700 space-y-1">
