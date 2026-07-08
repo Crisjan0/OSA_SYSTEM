@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\OffenseMatrixController;
 use App\Http\Controllers\ProfileController;
@@ -21,6 +22,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('offense-matrices', OffenseMatrixController::class);
     Route::resource('sanction-monitorings', SanctionMonitoringController::class)->only(['index']);
     Route::post('sanction-monitorings/{sanctionMonitoring}/complete', [SanctionMonitoringController::class, 'complete'])->name('sanction-monitorings.complete');
+
+    Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
+        Route::get('/users', [AdminController::class, 'index'])->name('users');
+        Route::post('/users/{user}/approve', [AdminController::class, 'approve'])->name('users.approve');
+        Route::patch('/users/{user}/reject', [AdminController::class, 'reject'])->name('users.reject');
+    });
 });
 
 Route::middleware('auth')->group(function () {

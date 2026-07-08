@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
+use App\Notifications\ApprovalPendingNotification;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Socialite\Facades\Socialite;
@@ -33,6 +34,8 @@ class SocialiteController extends Controller
             return redirect()->route('login')->with('error', 'Login failed. Please try again.');
         }
 
+        $isNewUser = false;
+
         $user = User::updateOrCreate(
             [
                 'provider' => 'google',
@@ -44,6 +47,20 @@ class SocialiteController extends Controller
                 'email_verified_at' => now(),
             ]
         );
+
+        if ($user->wasRecentlyCreated) {
+            $isNewUser = true;
+        }
+
+        if (! $user->is_approved) {
+            if ($isNewUser) {
+                $user->notify(new ApprovalPendingNotification);
+
+                return redirect()->route('login')->with('error', 'Your account is pending approval. Please wait for the Office of Student Affairs to approve your account. A confirmation email has been sent to your Gmail.');
+            }
+
+            return redirect()->route('login')->with('error', 'Your account is pending approval. Please wait for the Office of Student Affairs to approve your account.');
+        }
 
         Auth::login($user, true);
 

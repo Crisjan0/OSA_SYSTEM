@@ -24,6 +24,8 @@ class User extends Authenticatable
         'password',
         'provider',
         'provider_id',
+        'is_approved',
+        'role',
     ];
 
     /**
@@ -46,6 +48,7 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'is_approved' => 'boolean',
         ];
     }
 }
