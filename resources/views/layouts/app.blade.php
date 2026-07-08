@@ -4,7 +4,7 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <title>NTC Student Affairs</title>
+        <title>NTC Student Affairs System</title>
         <meta name="theme-color" content="#1e3a8a">
         <meta name="description" content="NTC Student Affairs Office System">
 

@@ -4,7 +4,7 @@
             <img src="{{ asset('icons/student-affairs-icon.svg') }}" alt="Logo" class="w-9 h-9">
             <div>
                 <span class="text-white font-semibold text-sm tracking-wide block leading-tight">NTC Student Affairs</span>
-                <span class="text-slate-400 text-xs tracking-wider">OFFICE</span>
+                <span class="text-slate-400 text-xs tracking-wider">SYSTEM</span>
             </div>
         </div>
     </div>
