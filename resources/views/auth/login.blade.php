@@ -119,6 +119,16 @@
                         <h2 class="text-2xl font-bold text-slate-900 mb-2">Sign in to your account</h2>
                     </div>
 
+                    {{-- Error Message --}}
+                    @if(session('error'))
+                        <div class="mb-6 p-4 bg-red-50 border border-red-200 text-red-700 rounded-xl flex items-center gap-3">
+                            <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-sm">{{ session('error') }}</span>
+                        </div>
+                    @endif
+
                     {{-- Google Sign In Button --}}
                     <a href="{{ route('google.redirect') }}"
                         class="group relative w-full flex items-center justify-center gap-3 py-3.5 px-6 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 bg-white hover:bg-slate-50 hover:border-slate-300 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary-500 transition-all duration-200">

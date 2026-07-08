@@ -23,7 +23,15 @@ class SocialiteController extends Controller
      */
     public function callback(): RedirectResponse
     {
-        $googleUser = Socialite::driver('google')->stateless()->user();
+        if (request()->has('error')) {
+            return redirect()->route('login')->with('error', 'Login cancelled. Please try again.');
+        }
+
+        try {
+            $googleUser = Socialite::driver('google')->stateless()->user();
+        } catch (\Exception $e) {
+            return redirect()->route('login')->with('error', 'Login failed. Please try again.');
+        }
 
         $user = User::updateOrCreate(
             [

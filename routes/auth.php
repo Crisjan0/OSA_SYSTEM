@@ -17,9 +17,6 @@ Route::middleware('guest')->group(function () {
     Route::get('auth/google', [SocialiteController::class, 'redirect'])
         ->name('google.redirect');
 
-    Route::get('auth/google/callback', [SocialiteController::class, 'callback'])
-        ->name('google.callback');
-
     Route::match(['get', 'post'], 'register', function () {
         return redirect()->route('login');
     })->name('register');
@@ -32,6 +29,9 @@ Route::middleware('guest')->group(function () {
         return redirect()->route('login');
     })->name('password.reset');
 });
+
+Route::get('auth/google/callback', [SocialiteController::class, 'callback'])
+    ->name('google.callback');
 
 Route::middleware('auth')->group(function () {
     Route::get('verify-email', EmailVerificationPromptController::class)
