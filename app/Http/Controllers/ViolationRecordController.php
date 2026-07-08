@@ -120,19 +120,23 @@ class ViolationRecordController extends Controller
         return redirect()->route('violations.index')->with('success', 'Violation record created successfully. Sanction auto-assigned: ' . $sanction);
     }
 
-    public function show(ViolationRecord $violationRecord)
+    public function show(ViolationRecord $violation)
     {
-        $violationRecord->load('student');
-        return view('violations.show', compact('violationRecord'));
+        // Gi-load nato ang student relationship para dili mag N/A
+        $violation->load('student');
+        
+        // Gipasa nato ang data isip $violation
+        return view('violations.show', compact('violation'));
     }
 
-    public function edit(ViolationRecord $violationRecord)
+    public function edit(ViolationRecord $violation)
     {
         $students = Student::orderBy('last_name')->get();
-        return view('violations.edit', compact('violationRecord', 'students'));
+        // Gipasa nato isip $violation
+        return view('violations.edit', compact('violation', 'students'));
     }
 
-    public function update(Request $request, ViolationRecord $violationRecord)
+    public function update(Request $request, ViolationRecord $violation)
     {
         $validated = $request->validate([
             'student_id' => 'required|exists:students,id',
@@ -153,7 +157,8 @@ class ViolationRecordController extends Controller
 
         $validated['evidence_attached'] = $request->has('evidence_attached');
 
-        $violationRecord->update($validated);
+        // Gi-update nato ang $violation
+        $violation->update($validated);
 
         return redirect()->route('violations.index')->with('success', 'Violation record updated successfully.');
     }

@@ -77,7 +77,6 @@
                                 <td class="px-6 py-4 text-right">
                                     <div class="flex items-center justify-end gap-3">
                                         <a href="{{ route('violations.show', $record->id) }}" class="text-primary-600 hover:text-primary-800 font-medium text-xs">View</a>
-                                        <a href="{{ route('violations.edit', $record->id) }}" class="text-indigo-600 hover:text-indigo-800 font-medium text-xs">Edit</a>
                                         <form action="{{ route('violations.destroy', $record->id) }}" method="POST" onsubmit="return confirm('Delete this record?');" class="inline">
                                             @csrf @method('DELETE')
                                             <button type="submit" class="text-red-600 hover:text-red-800 font-medium text-xs">Delete</button>
