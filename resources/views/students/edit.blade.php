@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="page-title">Update Student</x-slot>
-    <div class="max-w-3xl">
+    <div class="space-y-6">
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm">
             <div class="px-6 py-5 border-b border-slate-200">
                 <h2 class="text-lg font-semibold text-slate-900">Edit Student Information</h2>
@@ -9,7 +9,7 @@
             <form action="{{ route('students.update', $student->id) }}" method="POST" class="p-6 space-y-6">
                 @csrf
                 @method('PUT')
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1">Student No.</label>
                         <input type="text" name="student_no" value="{{ old('student_no', $student->student_no) }}" class="w-full rounded-lg border-slate-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm bg-slate-50 text-slate-600" readonly>
@@ -50,7 +50,7 @@
                         <input type="text" name="contact_number" value="{{ old('contact_number', $student->contact_number) }}" class="w-full rounded-lg border-slate-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
                         @error('contact_number') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
-                    <div class="md:col-span-2">
+                    <div class="md:col-span-2 lg:col-span-3">
                         <label class="block text-sm font-medium text-slate-700 mb-1">Adviser</label>
                         <input type="text" name="adviser" value="{{ old('adviser', $student->adviser) }}" class="w-full rounded-lg border-slate-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm">
                         @error('adviser') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <defs>
+    <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e3a8a"/>
+      <stop offset="100%" style="stop-color:#1e40af"/>
+    </linearGradient>
+    <linearGradient id="goldRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#d97706"/>
+    </linearGradient>
+    <path id="topArc" d="M 50,150 A 100,100 0 0,1 250,150"/>
+    <path id="bottomArc" d="M 250,150 A 100,100 0 0,1 50,150"/>
+  </defs>
+
+  <!-- Outer gold ring -->
+  <circle cx="150" cy="150" r="140" fill="none" stroke="url(#goldRim)" stroke-width="6"/>
+  
+  <!-- Blue circle -->
+  <circle cx="150" cy="150" r="125" fill="url(#badgeGrad)"/>
+  
+  <!-- Inner gold ring -->
+  <circle cx="150" cy="150" r="110" fill="none" stroke="url(#goldRim)" stroke-width="2"/>
+  
+  <!-- Shield in center -->
+  <path d="M150 60 L220 90 L220 160 Q220 210 150 240 Q80 210 80 160 L80 90 Z" 
+        fill="#0f172a" stroke="#f59e0b" stroke-width="2"/>
+  
+  <!-- Book -->
+  <g transform="translate(150, 135)">
+    <path d="M-3 0 L-30 -10 L-30 25 L-3 32 Z" fill="#f8fafc"/>
+    <path d="M3 0 L30 -10 L30 25 L3 32 Z" fill="#f8fafc"/>
+    <line x1="0" y1="0" x2="0" y2="32" stroke="#94a3b8" stroke-width="1.5"/>
+    <line x1="-25" y1="5" x2="-5" y2="8" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="-25" y1="12" x2="-5" y2="15" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="-25" y1="19" x2="-5" y2="22" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="5" y1="8" x2="25" y2="5" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="5" y1="15" x2="25" y2="12" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="5" y1="22" x2="25" y2="19" stroke="#94a3b8" stroke-width="1"/>
+  </g>
+  
+  <!-- Torch -->
+  <g transform="translate(150, 95)">
+    <rect x="-5" y="0" width="10" height="22" rx="2" fill="#d97706"/>
+    <ellipse cx="0" cy="-4" rx="8" ry="12" fill="#f59e0b"/>
+    <ellipse cx="0" cy="-6" rx="5" ry="7" fill="#fbbf24"/>
+    <ellipse cx="0" cy="-7" rx="2.5" ry="4" fill="#fef3c7"/>
+  </g>
+
+  <!-- Stars -->
+  <g fill="#fbbf24">
+    <polygon points="100,80 102,86 108,86 103,90 105,96 100,92 95,96 97,90 92,86 98,86" transform="scale(0.8) translate(15, 10)"/>
+    <polygon points="150,65 152,71 158,71 153,75 155,81 150,77 145,81 147,75 142,71 148,71" transform="scale(0.8) translate(35, 10)"/>
+    <polygon points="200,80 202,86 208,86 203,90 205,96 200,92 195,96 197,90 192,86 198,86" transform="scale(0.8) translate(55, 10)"/>
+  </g>
+
+  <!-- Text on curved path -->
+  <text font-family="Georgia, serif" font-size="16" font-weight="bold" fill="#fbbf24" letter-spacing="4">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">STUDENT AFFAIRS</textPath>
+  </text>
+  
+  <text font-family="Arial, sans-serif" font-size="10" fill="#93c5fd" letter-spacing="3">
+    <textPath href="#bottomArc" startOffset="50%" text-anchor="middle">OFFICE OF THE DIRECTOR</textPath>
+  </text>
+
+  <!-- Decorative dots -->
+  <circle cx="40" cy="150" r="3" fill="#f59e0b"/>
+  <circle cx="260" cy="150" r="3" fill="#f59e0b"/>
+</svg>

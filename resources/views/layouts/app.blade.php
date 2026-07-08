@@ -4,18 +4,43 @@
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <meta name="csrf-token" content="{{ csrf_token() }}">
-        <title>{{ config('app.name', 'Laravel') }}</title>
-        <meta name="theme-color" content="#0f172a">
+        <title>NTC Student Affairs</title>
+        <meta name="theme-color" content="#1e3a8a">
+        <meta name="description" content="NTC Student Affairs Office System">
 
-        <link rel="manifest" href="/manifest.webmanifest">
-        <link rel="icon" href="/icons/app-icon.svg" type="image/svg+xml">
-        <link rel="apple-touch-icon" href="/icons/app-icon.svg">
+        {{-- PWA Meta Tags --}}
+        <meta name="apple-mobile-web-app-capable" content="yes">
+        <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+        <meta name="apple-mobile-web-app-title" content="NTC SA">
+        <meta name="application-name" content="NTC Student Affairs">
+        <meta name="msapplication-TileColor" content="#1e3a8a">
+        <meta name="msapplication-tap-highlight" content="no">
+
+        {{-- Favicon --}}
+        <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}">
+        <link rel="apple-touch-icon" href="{{ asset('favicon.svg') }}">
+        <link rel="manifest" href="{{ asset('manifest.json') }}">
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=inter:400,500,600;700&display=swap" rel="stylesheet" />
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <style>[x-cloak] { display: none !important; }</style>
+
+        {{-- Service Worker Registration --}}
+        <script>
+            if ('serviceWorker' in navigator) {
+                window.addEventListener('load', () => {
+                    navigator.serviceWorker.register('/sw.js')
+                        .then((registration) => {
+                            console.log('ServiceWorker registered:', registration.scope);
+                        })
+                        .catch((error) => {
+                            console.log('ServiceWorker registration failed:', error);
+                        });
+                });
+            }
+        </script>
     </head>
     <body class="font-sans antialiased bg-slate-50 text-slate-800">
         <div data-global-loading class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/25 px-4 backdrop-blur-sm">

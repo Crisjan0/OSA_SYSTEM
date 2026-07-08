@@ -1,7 +1,11 @@
 <aside class="w-64 bg-slate-900 text-slate-300 h-screen flex flex-col shrink-0 overflow-hidden">
     <div class="flex items-center justify-center h-16 border-b border-slate-700">
-        <div class="flex items-center gap-2">
-            <span class="text-white font-semibold text-base tracking-wide">Student Affairs System</span>
+        <div class="flex items-center gap-3">
+            <img src="{{ asset('icons/student-affairs-icon.svg') }}" alt="Logo" class="w-9 h-9">
+            <div>
+                <span class="text-white font-semibold text-sm tracking-wide block leading-tight">NTC Student Affairs</span>
+                <span class="text-slate-400 text-xs tracking-wider">OFFICE</span>
+            </div>
         </div>
     </div>
 

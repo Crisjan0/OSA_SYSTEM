@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e40af;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="grad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#60a5fa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#93c5fd;stop-opacity:1" />
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#000" flood-opacity="0.3"/>
+    </filter>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="256" cy="256" r="240" fill="url(#grad1)" filter="url(#shadow)"/>
+  
+  <!-- Monitor body -->
+  <rect x="120" y="140" width="272" height="180" rx="12" fill="#1e293b" stroke="#475569" stroke-width="4"/>
+  
+  <!-- Screen -->
+  <rect x="136" y="156" width="240" height="148" rx="6" fill="#0f172a"/>
+  
+  <!-- Screen content - grid lines -->
+  <line x1="136" y1="196" x2="376" y2="196" stroke="#1e40af" stroke-width="2" opacity="0.5"/>
+  <line x1="136" y1="236" x2="376" y2="236" stroke="#1e40af" stroke-width="2" opacity="0.5"/>
+  <line x1="136" y1="276" x2="376" y2="276" stroke="#1e40af" stroke-width="2" opacity="0.5"/>
+  
+  <!-- Screen content - bars -->
+  <rect x="156" y="206" width="60" height="24" rx="4" fill="#3b82f6"/>
+  <rect x="226" y="206" width="40" height="24" rx="4" fill="#60a5fa"/>
+  <rect x="276" y="206" width="80" height="24" rx="4" fill="#93c5fd"/>
+  
+  <rect x="156" y="246" width="45" height="24" rx="4" fill="#22c55e"/>
+  <rect x="211" y="246" width="55" height="24" rx="4" fill="#4ade80"/>
+  <rect x="276" y="246" width="90" height="24" rx="4" fill="#86efac"/>
+  
+  <!-- Monitor stand -->
+  <rect x="236" y="320" width="40" height="30" fill="#475569"/>
+  <rect x="206" y="350" width="100" height="12" rx="6" fill="#475569"/>
+  
+  <!-- Checkmark icon -->
+  <circle cx="380" cy="160" r="36" fill="#22c55e"/>
+  <path d="M364 160 L376 172 L400 148" stroke="white" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  
+  <!-- Text -->
+  <text x="256" y="420" font-family="Arial, sans-serif" font-size="48" font-weight="bold" fill="white" text-anchor="middle">NTC</text>
+  <text x="256" y="460" font-family="Arial, sans-serif" font-size="20" fill="#93c5fd" text-anchor="middle" letter-spacing="4">CMIS</text>
+</svg>

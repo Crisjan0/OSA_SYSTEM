@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="page-title">Edit Offense Matrix Entry</x-slot>
-    <div class="max-w-2xl">
+    <div class="space-y-6">
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm">
             <div class="px-6 py-5 border-b border-slate-200">
                 <h2 class="text-lg font-semibold text-slate-900">Edit Entry</h2>
@@ -9,7 +9,7 @@
             <form action="{{ route('offense-matrices.update', $offenseMatrix->id) }}" method="POST" class="p-6 space-y-6">
                 @csrf
                 @method('PUT')
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1">Category *</label>
                         <select name="category" class="w-full rounded-lg border-slate-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm" required>

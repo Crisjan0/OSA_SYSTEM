@@ -1,6 +1,6 @@
 <x-app-layout>
     <x-slot name="page-title">Edit Violation Record</x-slot>
-    <div class="max-w-3xl">
+    <div class="space-y-6">
         <div class="bg-white rounded-xl border border-slate-200 shadow-sm">
             <div class="px-6 py-5 border-b border-slate-200">
                 <h2 class="text-lg font-semibold text-slate-900">Edit Violation Record</h2>
@@ -10,7 +10,7 @@
             <form action="{{ route('violations.update', $violation->id) }}" method="POST" class="p-6 space-y-6">
                 @csrf
                 @method('PUT')
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1">Case No.</label>
                         <input type="text" value="{{ $violation->case_no }}" disabled class="w-full rounded-lg border-slate-200 bg-slate-50 text-slate-600 sm:text-sm">
@@ -62,12 +62,12 @@
                         </select>
                         @error('violation_type') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
-                    <div class="md:col-span-2">
+                    <div class="md:col-span-2 lg:col-span-3">
                         <label class="block text-sm font-medium text-slate-700 mb-1">Specific Violation *</label>
                         <input type="text" name="specific_violation" value="{{ old('specific_violation', $violation->specific_violation) }}" class="w-full rounded-lg border-slate-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm" required>
                         @error('specific_violation') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
-                    <div class="md:col-span-2">
+                    <div class="md:col-span-2 lg:col-span-3">
                         <label class="block text-sm font-medium text-slate-700 mb-1">Incident Details *</label>
                         <textarea name="incident_details" rows="4" class="w-full rounded-lg border-slate-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm" required>{{ old('incident_details', $violation->incident_details) }}</textarea>
                         @error('incident_details') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
