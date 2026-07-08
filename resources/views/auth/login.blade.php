@@ -117,8 +117,7 @@
 
                     {{-- Welcome text --}}
                     <div class="mb-8">
-                        <h2 class="text-2xl font-bold text-slate-900 mb-2">Welcome back</h2>
-                        <p class="text-slate-500">Sign in to continue to your account</p>
+                        <h2 class="text-2xl font-bold text-slate-900 mb-2">Sign in to your account</h2>
                     </div>
 
                     {{-- Google Sign In Button --}}
@@ -138,9 +137,14 @@
 
                     {{-- Divider --}}
                     <div class="mt-8 pt-6 border-t border-slate-100">
-                        <p class="text-xs text-slate-400 text-center">
-                            By signing in, you agree to our Terms of Service and Privacy Policy
-                        </p>
+                        <div class="flex items-start gap-2 justify-center">
+                            <svg class="w-4 h-4 text-amber-500 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                            </svg>
+                            <p class="text-xs text-slate-500 text-center leading-relaxed">
+                                Only the <span class="font-semibold text-slate-600">Office of Student Affairs</span> is authorized to use this system. Unauthorized access is strictly prohibited.
+                            </p>
+                        </div>
                     </div>
 
                     {{-- Footer --}}
