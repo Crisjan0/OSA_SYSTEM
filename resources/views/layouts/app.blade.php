@@ -18,6 +18,16 @@
         <style>[x-cloak] { display: none !important; }</style>
     </head>
     <body class="font-sans antialiased bg-slate-50 text-slate-800">
+        <div data-global-loading class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/25 px-4 backdrop-blur-sm">
+            <div class="flex items-center gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-lg">
+                <svg class="h-5 w-5 animate-spin text-slate-700" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"></path>
+                </svg>
+                <span class="text-sm font-medium text-slate-700">Loading...</span>
+            </div>
+        </div>
+
     <div class="flex h-screen overflow-hidden">
         @include('layouts.sidebar')
 
