@@ -45,7 +45,8 @@ class ViolationRecordController extends Controller
     {
         $year = date('Y');
         $last = ViolationRecord::whereYear('created_at', $year)->count();
-        return 'VR-' . $year . '-' . str_pad($last + 1, 4, '0', STR_PAD_LEFT);
+
+        return 'VR-'.$year.'-'.str_pad($last + 1, 4, '0', STR_PAD_LEFT);
     }
 
     public function index(Request $request)
@@ -72,10 +73,12 @@ class ViolationRecordController extends Controller
         return view('violations.index', compact('records', 'search'));
     }
 
-    public function create()
+    public function create(Request $request)
     {
         $students = Student::orderBy('last_name')->get();
-        return view('violations.create', compact('students'));
+        $selectedStudentId = $request->integer('student_id');
+
+        return view('violations.create', compact('students', 'selectedStudentId'));
     }
 
     public function store(Request $request)
@@ -117,14 +120,14 @@ class ViolationRecordController extends Controller
             'completion_status' => 'Pending',
         ]);
 
-        return redirect()->route('violations.index')->with('success', 'Violation record created successfully. Sanction auto-assigned: ' . $sanction);
+        return redirect()->route('violations.index')->with('success', 'Violation record created successfully. Sanction auto-assigned: '.$sanction);
     }
 
     public function show(ViolationRecord $violation)
     {
         // Gi-load nato ang student relationship para dili mag N/A
         $violation->load('student');
-        
+
         // Gipasa nato ang data isip $violation
         return view('violations.show', compact('violation'));
     }
@@ -132,6 +135,7 @@ class ViolationRecordController extends Controller
     public function edit(ViolationRecord $violation)
     {
         $students = Student::orderBy('last_name')->get();
+
         // Gipasa nato isip $violation
         return view('violations.edit', compact('violation', 'students'));
     }
@@ -166,6 +170,7 @@ class ViolationRecordController extends Controller
     public function destroy(ViolationRecord $violationRecord)
     {
         $violationRecord->delete();
+
         return redirect()->route('violations.index')->with('success', 'Violation record removed successfully.');
     }
 }

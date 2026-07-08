@@ -14,7 +14,7 @@
                         <x-student-select
                             name="student_id"
                             :students="$students"
-                            :selected="old('student_id')"
+                            :selected="old('student_id', $selectedStudentId ?? '')"
                             required
                         />
                         @error('student_id') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
