@@ -23,11 +23,6 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::post('sanction-monitorings/{sanctionMonitoring}/complete', [SanctionMonitoringController::class, 'complete'])->name('sanction-monitorings.complete');
 });
 
-Route::get('/', function () {
-    return redirect()->route('login');
-
-});
-
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
