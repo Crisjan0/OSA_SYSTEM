@@ -34,8 +34,6 @@ class SocialiteController extends Controller
             return redirect()->route('login')->with('error', 'Login failed. Please try again.');
         }
 
-        $isNewUser = false;
-
         $user = User::updateOrCreate(
             [
                 'provider' => 'google',
@@ -48,16 +46,8 @@ class SocialiteController extends Controller
             ]
         );
 
-        if ($user->wasRecentlyCreated) {
-            $isNewUser = true;
-        }
-
         if (! $user->is_approved) {
-            if ($isNewUser) {
-                $user->notify(new ApprovalPendingNotification);
-
-                return redirect()->route('login')->with('error', 'Your account is pending approval. Please wait for the Office of Student Affairs to approve your account. A confirmation email has been sent to your Gmail.');
-            }
+            $user->notify(new ApprovalPendingNotification);
 
             return redirect()->route('login')->with('error', 'Your account is pending approval. Please wait for the Office of Student Affairs to approve your account.');
         }
