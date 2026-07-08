@@ -1,0 +1,44 @@
+<?php
+
+namespace App\Http\Controllers\Auth;
+
+use App\Http\Controllers\Controller;
+use App\Models\User;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Auth;
+use Laravel\Socialite\Facades\Socialite;
+
+class SocialiteController extends Controller
+{
+    /**
+     * Redirect to Google OAuth.
+     */
+    public function redirect(): RedirectResponse
+    {
+        return Socialite::driver('google')->stateless()->redirect();
+    }
+
+    /**
+     * Handle Google OAuth callback.
+     */
+    public function callback(): RedirectResponse
+    {
+        $googleUser = Socialite::driver('google')->stateless()->user();
+
+        $user = User::updateOrCreate(
+            [
+                'provider' => 'google',
+                'provider_id' => $googleUser->getId(),
+            ],
+            [
+                'name' => $googleUser->getName(),
+                'email' => $googleUser->getEmail(),
+                'email_verified_at' => now(),
+            ]
+        );
+
+        Auth::login($user, true);
+
+        return redirect()->intended(route('dashboard', absolute: false));
+    }
+}
