@@ -11,12 +11,12 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                     <div>
                         <label class="block text-sm font-medium text-slate-700 mb-1">Student *</label>
-                        <select name="student_id" class="w-full rounded-lg border-slate-300 shadow-sm focus:border-primary-500 focus:ring-primary-500 sm:text-sm" required>
-                            <option value="">-- Select Student --</option>
-                            @foreach($students as $student)
-                                <option value="{{ $student->id }}">{{ $student->student_no }} - {{ $student->last_name }}, {{ $student->first_name }}</option>
-                            @endforeach
-                        </select>
+                        <x-student-select
+                            name="student_id"
+                            :students="$students"
+                            :selected="old('student_id')"
+                            required
+                        />
                         @error('student_id') <p class="mt-1 text-xs text-red-600">{{ $message }}</p> @enderror
                     </div>
                     <div>
