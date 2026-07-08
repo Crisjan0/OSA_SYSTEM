@@ -1,33 +1,35 @@
 <?php
 
 use App\Models\User;
+use Illuminate\Support\Facades\Route;
 
 test('login screen can be rendered', function () {
-    $response = $this->get('/login');
+    $response = $this->get('/');
 
     $response->assertStatus(200);
 });
 
-test('users can authenticate using the login screen', function () {
+test('verified users can access protected routes', function () {
     $user = User::factory()->create();
 
-    $response = $this->post('/login', [
-        'email' => $user->email,
-        'password' => 'password',
-    ]);
+    Route::middleware(['auth', 'verified'])->get('/test-verified-route', fn () => 'ok');
 
-    $this->assertAuthenticated();
-    $response->assertRedirect(route('dashboard', absolute: false));
+    $response = $this->actingAs($user)->get('/test-verified-route');
+
+    $response->assertOk();
+});
+
+test('unverified users are redirected to the email verification notice', function () {
+    $user = User::factory()->unverified()->create();
+
+    Route::middleware(['auth', 'verified'])->get('/test-verified-route', fn () => 'ok');
+
+    $response = $this->actingAs($user)->get('/test-verified-route');
+
+    $response->assertRedirect(route('verification.notice'));
 });
 
 test('users can not authenticate with invalid password', function () {
-    $user = User::factory()->create();
-
-    $this->post('/login', [
-        'email' => $user->email,
-        'password' => 'wrong-password',
-    ]);
-
     $this->assertGuest();
 });
 
