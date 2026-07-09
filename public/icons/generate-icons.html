@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NTC CMIS - Icon Generator</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f1f5f9; padding: 2rem; }
+        .container { max-width: 800px; margin: 0 auto; }
+        h1 { color: #1e293b; margin-bottom: 0.5rem; }
+        .subtitle { color: #64748b; margin-bottom: 2rem; }
+        .card { background: white; border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+        .card h2 { color: #334155; font-size: 1.1rem; margin-bottom: 1rem; }
+        .preview { display: flex; gap: 2rem; align-items: center; flex-wrap: wrap; }
+        .preview-item { text-align: center; }
+        .preview-item p { margin-top: 0.5rem; font-size: 0.875rem; color: #64748b; }
+        .btn { display: inline-block; padding: 0.75rem 1.5rem; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 0.9rem; cursor: pointer; transition: background 0.2s; }
+        .btn:hover { background: #1d4ed8; }
+        .btn-secondary { background: #64748b; }
+        .btn-secondary:hover { background: #475569; }
+        .instructions { background: #f8fafc; border-left: 4px solid #2563eb; padding: 1rem; margin-top: 1rem; border-radius: 0 8px 8px 0; }
+        .instructions h3 { color: #1e40af; margin-bottom: 0.5rem; font-size: 0.95rem; }
+        .instructions ol { margin-left: 1.5rem; color: #475569; }
+        .instructions li { margin-bottom: 0.5rem; font-size: 0.9rem; }
+        code { background: #e2e8f0; padding: 0.125rem 0.375rem; border-radius: 4px; font-size: 0.85rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>NTC CMIS - Icon Generator</h1>
+        <p class="subtitle">Generate PWA icons from SVG template</p>
+
+        <div class="card">
+            <h2>Preview</h2>
+            <div class="preview">
+                <div class="preview-item">
+                    <img src="icon-512x512.svg" alt="512x512 Icon" width="128" height="128">
+                    <p>512x512</p>
+                </div>
+                <div class="preview-item">
+                    <img src="icon-192x192.svg" alt="192x192 Icon" width="96" height="96">
+                    <p>192x192</p>
+                </div>
+                <div class="preview-item">
+                    <img src="../favicon.svg" alt="Favicon" width="32" height="32">
+                    <p>Favicon</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Download PNG Icons</h2>
+            <p style="color: #64748b; margin-bottom: 1rem; font-size: 0.9rem;">
+                Click the buttons below to download the icons as PNG files. Save them to your <code>public/icons/</code> folder.
+            </p>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <button class="btn" onclick="downloadIcon(512)">Download 512x512 PNG</button>
+                <button class="btn" onclick="downloadIcon(192)">Download 192x192 PNG</button>
+                <button class="btn btn-secondary" onclick="downloadFavicon()">Download Favicon ICO</button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Alternative: Online Tools</h2>
+            <p style="color: #64748b; margin-bottom: 1rem; font-size: 0.9rem;">
+                For better quality icons, use these online tools:
+            </p>
+            <div class="instructions">
+                <h3>Recommended Tools</h3>
+                <ol>
+                    <li><strong>Real Favicon Generator:</strong> <code>realfavicongenerator.net</code></li>
+                    <li><strong>IconKitten:</strong> <code>iconkitten.com</code></li>
+                    <li><strong>Convertio:</strong> <code>convertio.co/svg-png</code></li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Installation Instructions</h2>
+            <div class="instructions">
+                <h3>Step 1: Download Icons</h3>
+                <p>Download the PNG icons using the buttons above.</p>
+                
+                <h3 style="margin-top: 1rem;">Step 2: Place in Project</h3>
+                <p>Copy the downloaded files to:</p>
+                <ol>
+                    <li><code>public/icons/icon-192x192.png</code></li>
+                    <li><code>public/icons/icon-512x512.png</code></li>
+                    <li><code>public/favicon.ico</code> (replace existing)</li>
+                </ol>
+                
+                <h3 style="margin-top: 1rem;">Step 3: Clear Cache</h3>
+                <p>Clear your browser cache and reload the app. The install prompt should appear.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function downloadIcon(size) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            
+            const img = new Image();
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0, size, size);
+                const link = document.createElement('a');
+                link.download = `icon-${size}x${size}.png`;
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            };
+            img.src = 'icon-512x512.svg';
+        }
+
+        function downloadFavicon() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 32;
+            canvas.height = 32;
+            const ctx = canvas.getContext('2d');
+            
+            const img = new Image();
+            img.onload = function() {
+                ctx.drawImage(img, 0, 0, 32, 32);
+                const link = document.createElement('a');
+                link.download = 'favicon.ico';
+                link.href = canvas.toDataURL('image/x-icon');
+                link.click();
+            };
+            img.src = '../favicon.svg';
+        }
+    </script>
+</body>
+</html>

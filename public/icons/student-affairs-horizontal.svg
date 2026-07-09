@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 120" width="500" height="120">
+  <defs>
+    <linearGradient id="logoGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#1e3a8a"/>
+      <stop offset="100%" style="stop-color:#1e40af"/>
+    </linearGradient>
+    <linearGradient id="goldAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#f59e0b"/>
+      <stop offset="100%" style="stop-color:#d97706"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Shield icon -->
+  <g transform="translate(10, 10)">
+    <!-- Shield shape -->
+    <path d="M50 5 L95 25 L95 65 Q95 95 50 110 Q5 95 5 65 L5 25 Z" 
+          fill="url(#logoGrad)" stroke="#f59e0b" stroke-width="2"/>
+    
+    <!-- Book -->
+    <g transform="translate(50, 55)">
+      <path d="M-3 0 L-25 -8 L-25 18 L-3 24 Z" fill="#f8fafc"/>
+      <path d="M3 0 L25 -8 L25 18 L3 24 Z" fill="#f8fafc"/>
+      <line x1="0" y1="0" x2="0" y2="24" stroke="#94a3b8" stroke-width="1.5"/>
+      <line x1="-20" y1="4" x2="-5" y2="6" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="-20" y1="10" x2="-5" y2="12" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="5" y1="6" x2="20" y2="4" stroke="#94a3b8" stroke-width="1"/>
+      <line x1="5" y1="12" x2="20" y2="10" stroke="#94a3b8" stroke-width="1"/>
+    </g>
+    
+    <!-- Torch -->
+    <g transform="translate(50, 30)">
+      <rect x="-4" y="0" width="8" height="16" rx="2" fill="#d97706"/>
+      <ellipse cx="0" cy="-3" rx="6" ry="9" fill="#f59e0b"/>
+      <ellipse cx="0" cy="-4" rx="4" ry="5" fill="#fbbf24"/>
+      <ellipse cx="0" cy="-5" rx="2" ry="3" fill="#fef3c7"/>
+    </g>
+    
+    <!-- Stars -->
+    <g fill="#fbbf24">
+      <polygon points="25,22 26.5,26 31,26 27.5,28.5 29,32.5 25,30 21,32.5 22.5,28.5 19,26 23.5,26"/>
+      <polygon points="50,15 51.5,19 56,19 52.5,21.5 54,25.5 50,23 46,25.5 47.5,21.5 44,19 48.5,19"/>
+      <polygon points="75,22 76.5,26 81,26 77.5,28.5 79,32.5 75,30 71,32.5 72.5,28.5 69,26 73.5,26"/>
+    </g>
+  </g>
+
+  <!-- Text -->
+  <g transform="translate(120, 0)">
+    <text x="0" y="50" font-family="Georgia, serif" font-size="36" font-weight="bold" fill="#1e3a8a">STUDENT</text>
+    <text x="0" y="90" font-family="Georgia, serif" font-size="36" font-weight="bold" fill="#1e3a8a">AFFAIRS</text>
+    <line x1="0" y1="100" x2="250" y2="100" stroke="url(#goldAccent)" stroke-width="3"/>
+    <text x="0" y="115" font-family="Arial, sans-serif" font-size="11" fill="#64748b" letter-spacing="3">MONITORING &amp; INVENTORY SYSTEM</text>
+  </g>
+</svg>

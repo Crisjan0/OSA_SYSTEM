@@ -1,0 +1,40 @@
+{
+    "name": "NTC Student Affairs System",
+    "short_name": "NTC SA",
+    "start_url": "/",
+    "scope": "/",
+    "display": "standalone",
+    "background_color": "#0f172a",
+    "theme_color": "#1e3a8a",
+    "orientation": "any",
+    "lang": "en",
+    "description": "NTC Student Affairs Office System",
+    "categories": ["education", "productivity"],
+    "icons": [
+        {
+            "src": "/icons/student-affairs-icon.svg",
+            "sizes": "50x50",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        },
+        {
+            "src": "/favicon.svg",
+            "sizes": "32x32",
+            "type": "image/svg+xml",
+            "purpose": "any"
+        },
+        {
+            "src": "/icons/student-affairs-badge.svg",
+            "sizes": "300x300",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        },
+        {
+            "src": "/icons/student-affairs-logo.svg",
+            "sizes": "400x400",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ],
+    "prefer_related_applications": false
+}
