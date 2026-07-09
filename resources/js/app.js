@@ -8,6 +8,8 @@ Alpine.start();
 
 const globalLoading = document.querySelector('[data-global-loading]');
 
+let loadingTriggeredByUser = false;
+
 const showGlobalLoading = () => {
 	if (globalLoading) {
 		globalLoading.classList.remove('hidden');
@@ -18,6 +20,7 @@ const hideGlobalLoading = () => {
 	if (globalLoading) {
 		globalLoading.classList.add('hidden');
 	}
+	loadingTriggeredByUser = false;
 };
 
 const isModifiedClick = (event) => event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0;
@@ -36,18 +39,29 @@ const isInternalLink = (link) => {
 	}
 };
 
+const isDownloadLink = (link) => {
+	return link.hasAttribute('download') || link.target === '_blank';
+};
+
 window.addEventListener('pageshow', () => {
 	hideGlobalLoading();
 });
 
 window.addEventListener('beforeunload', () => {
-	requestAnimationFrame(() => {
-		showGlobalLoading();
-	});
+	if (loadingTriggeredByUser) {
+		requestAnimationFrame(() => {
+			showGlobalLoading();
+		});
+	}
 });
+
+window.setTimeout(() => {
+	hideGlobalLoading();
+}, 5000);
 
 document.addEventListener('keydown', (event) => {
 	if (event.key === 'F5' || (event.ctrlKey && event.key.toLowerCase() === 'r')) {
+		loadingTriggeredByUser = true;
 		showGlobalLoading();
 	}
 });
@@ -59,11 +73,12 @@ document.addEventListener('click', (event) => {
 		return;
 	}
 
-	if (link.target === '_blank' || link.hasAttribute('download') || isModifiedClick(event) || ! isInternalLink(link)) {
+	if (isDownloadLink(link) || isModifiedClick(event) || ! isInternalLink(link)) {
 		return;
 	}
 
 	event.preventDefault();
+	loadingTriggeredByUser = true;
 	showGlobalLoading();
 
 	window.setTimeout(() => {
@@ -73,6 +88,7 @@ document.addEventListener('click', (event) => {
 
 document.addEventListener('submit', (event) => {
 	event.preventDefault();
+	loadingTriggeredByUser = true;
 	showGlobalLoading();
 
 	window.setTimeout(() => {

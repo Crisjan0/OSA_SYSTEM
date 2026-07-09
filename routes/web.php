@@ -12,6 +12,11 @@ use Illuminate\Support\Facades\Route;
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
+    Route::get('students/import', [StudentController::class, 'import'])->name('students.import');
+    Route::post('students/import', [StudentController::class, 'importStore'])->name('students.import.store');
+    Route::get('students/export', [StudentController::class, 'export'])->name('students.export');
+    Route::get('students/template', [StudentController::class, 'template'])->name('students.template');
+
     Route::resource('students', StudentController::class);
     Route::get('students/{student}/violations', [StudentController::class, 'violations'])->name('students.violations');
 
