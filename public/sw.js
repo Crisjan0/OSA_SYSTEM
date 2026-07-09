@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ntc-student-affairs-v2';
+const CACHE_NAME = 'ntc-student-affairs-v3';
 const PRECACHE_URLS = [
     '/',
     '/manifest.json',

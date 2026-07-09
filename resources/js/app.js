@@ -40,6 +40,18 @@ window.addEventListener('pageshow', () => {
 	hideGlobalLoading();
 });
 
+window.addEventListener('beforeunload', () => {
+	requestAnimationFrame(() => {
+		showGlobalLoading();
+	});
+});
+
+document.addEventListener('keydown', (event) => {
+	if (event.key === 'F5' || (event.ctrlKey && event.key.toLowerCase() === 'r')) {
+		showGlobalLoading();
+	}
+});
+
 document.addEventListener('click', (event) => {
 	const link = event.target.closest('a[href]');
 
